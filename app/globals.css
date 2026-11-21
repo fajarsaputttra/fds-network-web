@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  --rgb-bg: 247 250 255; --rgb-fg: 5 11 46; --rgb-muted: 74 88 120;
+  --rgb-brand: 10 75 176; --rgb-accent: 8 145 178; --rgb-dot: 10 75 176;
+  --card-bg: rgb(255 255 255 / 0.75);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --rgb-bg: 5 11 31; --rgb-fg: 232 240 255; --rgb-muted: 147 164 200;
+  --rgb-brand: 59 130 246; --rgb-accent: 34 211 238; --rgb-dot: 147 180 255;
+  --card-bg: rgb(255 255 255 / 0.05);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: rgb(var(--rgb-bg));
+  --color-fg: rgb(var(--rgb-fg));
+  --color-muted: rgb(var(--rgb-muted));
+  --color-brand: rgb(var(--rgb-brand));
+  --color-accent: rgb(var(--rgb-accent));
+  --color-line: rgb(var(--rgb-brand) / 0.22);
+  --font-display: var(--font-sora);
+  --font-sans: var(--font-inter);
+}
+
+html { scroll-behavior: smooth; }
+body { background: rgb(var(--rgb-bg)); color: rgb(var(--rgb-fg)); transition: background-color .3s, color .3s; }
+:focus-visible { outline: 2px solid rgb(var(--rgb-accent)); outline-offset: 3px; }
+
+.glass { background: var(--card-bg); border: 1px solid rgb(var(--rgb-brand) / 0.22); backdrop-filter: blur(14px); }
+.glow { transition: border-color .2s, box-shadow .2s, transform .2s; }
+.glow:hover { border-color: rgb(var(--rgb-accent) / 0.6); box-shadow: 0 0 28px rgb(var(--rgb-accent) / 0.16); }
+
+.hero-bg {
+  background:
+    radial-gradient(60% 55% at 78% 45%, rgb(var(--rgb-brand) / 0.2), transparent 70%),
+    radial-gradient(45% 40% at 5% 0%, rgb(var(--rgb-accent) / 0.12), transparent 70%);
+}
+.grid-bg {
+  background-image:
+    linear-gradient(rgb(var(--rgb-brand) / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--rgb-brand) / 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(75% 75% at 65% 40%, #000, transparent);
+}
+
+.logo-dark { display: none; }
+[data-theme="dark"] .logo-dark { display: block; }
+[data-theme="dark"] .logo-light { display: none; }
+
+[data-theme="light"] .t-light, [data-theme="dark"] .t-dark { background: rgb(var(--rgb-brand)); color: #fff; }
+:root:not([data-theme]) .t-light { background: rgb(var(--rgb-brand)); color: #fff; }
+
+[data-theme="dark"] .map-frame { filter: invert(0.92) hue-rotate(180deg) saturate(0.8) contrast(0.9); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
