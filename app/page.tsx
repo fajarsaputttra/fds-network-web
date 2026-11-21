@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Globe from "@/components/Globe";
 import Contact from "@/components/Contact";
 import { site, waLink } from "@/lib/site";
+import ScrollLink from "@/components/ScrollLink";
 
 const services = [
   { icon: Server, title: "Managed service provider", text: "Pemantauan, perawatan, dan dukungan teknis jaringan secara berkala." },
@@ -50,9 +51,9 @@ export default function Home() {
                 <a href={waLink()} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brand px-4 py-3 text-sm font-medium text-white shadow-[0_0_24px_rgb(var(--rgb-brand)/0.4)] hover:opacity-90 sm:flex-none sm:px-5 sm:text-base">
                   <MessageCircle size={16} /> Konsultasi<span className="hidden sm:inline"> via WhatsApp</span>
                 </a>
-                <a href="#layanan" className="flex-1 rounded-full border border-line px-4 py-3 text-center text-sm font-medium hover:border-accent hover:text-accent sm:flex-none sm:px-5 sm:text-base">
+                <ScrollLink href="#layanan" className="flex-1 rounded-full border border-line px-4 py-3 text-center text-sm font-medium hover:border-accent hover:text-accent sm:flex-none sm:px-5 sm:text-base">
                   Lihat layanan
-                </a>
+                </ScrollLink>
               </div>
               <ul className="mt-4 flex flex-wrap gap-1.5 text-xs text-muted sm:mt-6 sm:gap-2 sm:text-sm">
                 {["Kantor", "SOHO", "Toko dan retail", "Usaha rumahan"].map((t) => (
