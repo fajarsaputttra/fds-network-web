@@ -1,57 +1,176 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
+/*
+  Palet diambil langsung dari logo (biru #004AAD dan navy #050A30),
+  ditambah oranye kabel (pasangan oranye pada urutan T568B) sebagai satu-satunya warna sinyal.
+  Ganti angka RGB di bawah kalau ingin mengubah warna brand.
+*/
 :root {
-  --rgb-bg: 247 250 255; --rgb-fg: 5 11 46; --rgb-muted: 74 88 120;
-  --rgb-brand: 10 75 176; --rgb-accent: 8 145 178; --rgb-dot: 10 75 176;
-  --card-bg: rgb(255 255 255 / 0.75);
+  --rgb-bg: 238 241 244;      /* abu baki kabel */
+  --rgb-panel: 255 255 255;   /* permukaan panel */
+  --rgb-fg: 5 10 48;          /* navy logo */
+  --rgb-muted: 78 88 120;
+  --rgb-brand: 0 74 173;      /* biru logo */
+  --rgb-signal: 232 110 20;   /* oranye kabel, untuk lampu status dan aksen kecil */
+  --rgb-dot: 0 74 173;
+  --rgb-accent: 232 110 20;   /* dipakai Globe.tsx */
+  --rgb-dev: 11 20 70;        /* warna badan perangkat di ilustrasi rak */
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --rgb-bg: 5 11 31; --rgb-fg: 232 240 255; --rgb-muted: 147 164 200;
-  --rgb-brand: 59 130 246; --rgb-accent: 34 211 238; --rgb-dot: 147 180 255;
-  --card-bg: rgb(255 255 255 / 0.05);
+  --rgb-bg: 5 10 48;
+  --rgb-panel: 12 20 70;
+  --rgb-fg: 230 236 248;
+  --rgb-muted: 150 164 204;
+  --rgb-brand: 96 145 255;
+  --rgb-signal: 255 148 66;
+  --rgb-dot: 150 180 255;
+  --rgb-accent: 255 148 66;
+  --rgb-dev: 34 48 120;
   color-scheme: dark;
 }
 
 @theme inline {
   --color-bg: rgb(var(--rgb-bg));
+  --color-panel: rgb(var(--rgb-panel));
   --color-fg: rgb(var(--rgb-fg));
   --color-muted: rgb(var(--rgb-muted));
   --color-brand: rgb(var(--rgb-brand));
-  --color-accent: rgb(var(--rgb-accent));
-  --color-line: rgb(var(--rgb-brand) / 0.22);
-  --font-display: var(--font-sora);
-  --font-sans: var(--font-inter);
+  --color-signal: rgb(var(--rgb-signal));
+  --color-accent: rgb(var(--rgb-signal));
+  --color-line: rgb(var(--rgb-fg) / 0.14);
+  --font-display: var(--font-jakarta);
+  --font-sans: var(--font-jakarta);
 }
 
 html { scroll-behavior: smooth; }
-body { background: rgb(var(--rgb-bg)); color: rgb(var(--rgb-fg)); transition: background-color .3s, color .3s; }
-:focus-visible { outline: 2px solid rgb(var(--rgb-accent)); outline-offset: 3px; }
-
-.glass { background: var(--card-bg); border: 1px solid rgb(var(--rgb-brand) / 0.22); backdrop-filter: blur(14px); }
-.glow { transition: border-color .2s, box-shadow .2s, transform .2s; }
-.glow:hover { border-color: rgb(var(--rgb-accent) / 0.6); box-shadow: 0 0 28px rgb(var(--rgb-accent) / 0.16); }
-
-.hero-bg {
-  background:
-    radial-gradient(60% 55% at 78% 45%, rgb(var(--rgb-brand) / 0.2), transparent 70%),
-    radial-gradient(45% 40% at 5% 0%, rgb(var(--rgb-accent) / 0.12), transparent 70%);
+body {
+  background: rgb(var(--rgb-bg));
+  color: rgb(var(--rgb-fg));
 }
-.grid-bg {
-  background-image:
-    linear-gradient(rgb(var(--rgb-brand) / 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--rgb-brand) / 0.08) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(75% 75% at 65% 40%, #000, transparent);
-}
+:focus-visible { outline: 2px solid rgb(var(--rgb-signal)); outline-offset: 3px; }
+
+/* Judul hero: kilau biru logo menyapu judul saat kursor lewat */
+.hero-title { background: linear-gradient(100deg, rgb(var(--rgb-fg)) 40%, rgb(var(--rgb-brand)) 50%, rgb(var(--rgb-fg)) 60%);
+  background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: background-position 1.2s ease; }
+.hero-title:hover { background-position: 0 0; }
+
+/* Blok navy (bagian Solusi dan footer). Di tema gelap tetap gelap, memakai warna panel. */
+.ink-block { background: rgb(var(--rgb-fg)); color: rgb(var(--rgb-bg)); }
+[data-theme="dark"] .ink-block { background: rgb(var(--rgb-panel)); color: rgb(var(--rgb-fg)); }
+
+/* Animasi yang menjawab klik: panel tab, modul diagram, tahapan */
+@keyframes lane-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes node-in { from { opacity: 0; scale: .85; } to { opacity: 1; scale: 1; } }
+@keyframes grow { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.7); opacity: 0; } }
+.lane-in { animation: lane-in .45s cubic-bezier(.2,.7,.2,1) both; }
+.fade-in { animation: fade-in .3s ease both; }
+.node-in { animation: node-in .4s cubic-bezier(.2,.9,.3,1.3) both; }
+.step-in { animation: lane-in .45s cubic-bezier(.2,.7,.2,1) both; }
+.step-line { animation: grow .9s .15s cubic-bezier(.4,0,.2,1) both; }
+.hub-ring { animation: ring 2.2s ease-out infinite; }
+.diagram-dots { background-image: radial-gradient(rgb(var(--rgb-fg) / 0.09) 1px, transparent 1px); background-size: 16px 16px; border-radius: 1rem; }
+
+/* Diagram: modul terbang dari pusat, garis tergambar, efek kedalaman mengikuti kursor */
+@keyframes fly { from { left: 50%; top: 50%; opacity: 0; scale: .3; } 60% { opacity: 1; } to { opacity: 1; scale: 1; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pop { from { scale: .6; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes spin-in { from { rotate: -120deg; scale: .4; opacity: 0; } to { rotate: 0deg; scale: 1; opacity: 1; } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(16px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.fly { animation: fly .8s cubic-bezier(.25,1.35,.4,1) both; }
+.draw { animation: draw .9s cubic-bezier(.4,0,.2,1) both; }
+.draw-fast { animation: draw .55s cubic-bezier(.4,0,.2,1) both; }
+.hub-in { animation: pop .5s cubic-bezier(.2,1.4,.4,1) both; }
+.icon-in { animation: spin-in .6s .15s cubic-bezier(.2,1.2,.4,1) both; }
+.slide-in { animation: slide-in .4s cubic-bezier(.2,.7,.2,1) both; }
+.auto-bar { animation-name: bar; animation-timing-function: linear; animation-fill-mode: both; }
+.stage { --px: 0; --py: 0; }
+/* Miring 3D mengikuti kursor */
+.tilt { transform: perspective(1100px) rotateX(calc(var(--py) * -5deg)) rotateY(calc(var(--px) * 7deg)); transition: transform .6s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+/* Urutan nyala saat tab dibuka: switch, port, kabel, kartu */
+@keyframes switch-in { from { opacity: 0; transform: translateY(-12px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes port-in { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes drop { from { opacity: 0; top: 22%; scale: .8; } 70% { opacity: 1; } to { opacity: 1; scale: 1; } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+@keyframes pwr { 0%, 100% { box-shadow: 0 0 0 0 #3ddc8488; } 50% { box-shadow: 0 0 0 4px #3ddc8400; } }
+.switch-in { animation: switch-in .5s cubic-bezier(.2,.7,.2,1) both; }
+.port-in { animation: port-in .35s cubic-bezier(.2,.7,.2,1) both; }
+.drop { animation: drop .75s cubic-bezier(.25,1.3,.4,1) both; }
+.led-act { animation: blink .32s steps(2) infinite; }
+.led-pwr { animation: pwr 2s ease-out infinite; }
+.cable-path { transition: stroke .3s, stroke-opacity .3s, stroke-width .3s; }
+.stage-light { opacity: 0; transition: opacity .4s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--lane) 16%, transparent), transparent 70%); }
+.stage:hover .stage-light { opacity: 1; }
+.tab-glow { background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--c) 14%, transparent), transparent 70%); }
+
+/* Ilustrasi per lini */
+@keyframes ripple { from { transform: scale(.15); opacity: .7; } to { transform: scale(1); opacity: 0; } }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+@keyframes sweep { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+@keyframes beam { 0%, 100% { opacity: .1; } 50% { opacity: .28; } }
+@keyframes heartbeat { 0% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes door { 0%, 30%, 100% { transform: scaleX(1); } 50%, 80% { transform: scaleX(.35); } }
+@keyframes wave { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-10px); } }
+@keyframes flag { 0%, 100% { transform: skewY(0); } 50% { transform: skewY(-6deg); } }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+@keyframes lamp-on { 0% { opacity: 0; } 30% { opacity: 1; } 40% { opacity: .4; } 55%, 100% { opacity: 1; } }
+@keyframes pin { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes pin-pulse { from { transform: scale(1); opacity: .5; } to { transform: scale(2.2); opacity: 0; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.ripple, .ripple-sm { transform-box: fill-box; transform-origin: center; animation: ripple 2.4s ease-out infinite; }
+.ripple-sm { animation-duration: 1.6s; }
+.flow { animation: flow 1s linear infinite; }
+.sweep { animation: sweep 4s ease-in-out infinite; }
+.beam { animation: beam 2s ease-in-out infinite; }
+.heartbeat { animation: heartbeat 1.6s ease-out infinite; }
+.door { animation: door 3s ease-in-out infinite; }
+.wave { animation: wave 3s ease-in-out infinite; }
+.flag { animation: flag 1.8s ease-in-out infinite; }
+.twinkle { animation: twinkle 2s ease-in-out infinite; }
+.lamp-on { animation: lamp-on .9s ease-out both; }
+.blink-slow { animation: blink 1.2s steps(2) infinite; }
+.pop { animation: pop .45s cubic-bezier(.2,1.4,.4,1) both; transform-box: fill-box; transform-origin: center; }
+.scene-in { animation: fade-in .5s ease both; }
+.pin { animation: pin .5s cubic-bezier(.2,1.4,.4,1) both; }
+.pin-pulse { animation: pin-pulse 1.6s ease-out infinite; }
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee-track { animation: marquee 30s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Pratinjau chat di bagian Kontak */
+.chat-bg { background-image: radial-gradient(rgb(0 0 0 / .05) 1px, transparent 1px); background-size: 14px 14px; }
+[data-theme="dark"] .chat-bg { background-image: radial-gradient(rgb(255 255 255 / .04) 1px, transparent 1px); }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes dot { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+.bubble-in { animation: bubble-in .35s cubic-bezier(.2,1.2,.4,1) both; transform-origin: bottom right; }
+.typing i { width: 7px; height: 7px; border-radius: 99px; background: #667781; animation: dot 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+
+/* Jawaban di bagian Solusi membuka dengan halus (Chrome/Edge baru) */
+:root { interpolate-size: allow-keywords; }
+details::details-content { height: 0; overflow: hidden; transition: height .3s ease, content-visibility .3s allow-discrete; }
+details[open]::details-content { height: auto; }
+
+/* Lampu status seperti LED link pada port switch */
+.led { width: 7px; height: 7px; border-radius: 99px; background: rgb(var(--rgb-signal)); box-shadow: 0 0 0 3px rgb(var(--rgb-signal) / 0.18); }
 
 .logo-dark { display: none; }
 [data-theme="dark"] .logo-dark { display: block; }
 [data-theme="dark"] .logo-light { display: none; }
 
-[data-theme="light"] .t-light, [data-theme="dark"] .t-dark { background: rgb(var(--rgb-brand)); color: #fff; }
-:root:not([data-theme]) .t-light { background: rgb(var(--rgb-brand)); color: #fff; }
+[data-theme="light"] .t-light, [data-theme="dark"] .t-dark { background: rgb(var(--rgb-fg)); color: rgb(var(--rgb-bg)); }
+:root:not([data-theme]) .t-light { background: rgb(var(--rgb-fg)); color: rgb(var(--rgb-bg)); }
 
-[data-theme="dark"] .map-frame { filter: invert(0.92) hue-rotate(180deg) saturate(0.8) contrast(0.9); }
+[data-theme="dark"] .map-frame { filter: invert(0.92) hue-rotate(180deg) saturate(0.7) contrast(0.9); }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+details > summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

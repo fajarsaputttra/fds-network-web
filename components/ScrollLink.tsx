@@ -20,6 +20,7 @@ export default function ScrollLink({ href, onClick, ...rest }: Props) {
           e.preventDefault();
           el.scrollIntoView({ behavior, block: "start" });
         }
+        window.dispatchEvent(new CustomEvent("fds:nav", { detail: href }));
         history.replaceState(null, "", window.location.pathname);
         onClick?.(e);
       }}

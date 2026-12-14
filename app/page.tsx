@@ -1,139 +1,89 @@
-import { Server, Network, Cctv, Phone, Cpu, GraduationCap, MessageCircle, ChevronDown } from "lucide-react";
 import { FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa6";
 import Header from "@/components/Header";
 import Globe from "@/components/Globe";
 import Contact from "@/components/Contact";
+import LaneExplorer from "@/components/LaneExplorer";
+import SolusiExplorer from "@/components/SolusiExplorer";
 import { site, waLink } from "@/lib/site";
 import ScrollLink from "@/components/ScrollLink";
 
-const services = [
-  { icon: Server, title: "Managed service provider", text: "Pemantauan, perawatan, dan dukungan teknis jaringan secara berkala." },
-  { icon: Network, title: "Instalasi jaringan lokal", text: "LAN, kabel terstruktur, dan WiFi yang menjangkau seluruh ruangan." },
-  { icon: Cctv, title: "CCTV", text: "Perencanaan, pemasangan, dan pengaturan pantau dari ponsel." },
-  { icon: Phone, title: "Telepon", text: "Instalasi telepon kantor dan sistem PABX." },
-  { icon: Cpu, title: "IT solutions", text: "Router, server, dan perangkat kantor sesuai kebutuhan bisnis." },
-  { icon: GraduationCap, title: "Course dan sharing knowledge", text: "Pelatihan jaringan dan berbagi ilmu lewat konten." },
-];
-const problems = [
-  { q: "Internet sering putus", a: "Perangkat dan jalur dipantau, gangguan ditangani lebih cepat." },
-  { q: "Jaringan lambat saat banyak pengguna", a: "Kapasitas dan pembagian bandwidth diatur sesuai jumlah pengguna." },
-  { q: "Kabel berantakan dan tidak terstruktur", a: "Instalasi rapi, berlabel, dan mudah dirawat." },
-  { q: "WiFi tidak menjangkau seluruh ruangan", a: "Titik access point dihitung dari hasil survei lokasi." },
-];
-const steps = [
-  { t: "Konsultasi", d: "Ceritakan kebutuhan dan kendala jaringan Anda." },
-  { t: "Survei lokasi", d: "Kami cek ruangan, jalur kabel, dan perangkat yang ada." },
-  { t: "Instalasi dan konfigurasi", d: "Pemasangan, pengaturan, dan pengujian sampai stabil." },
-  { t: "Perawatan", d: "Pemantauan dan dukungan teknis setelah instalasi." },
-];
-const sec = "mx-auto max-w-6xl scroll-mt-14 px-4 py-12 sm:px-6 md:py-20";
-const h2 = "font-display text-2xl font-semibold tracking-tight sm:text-3xl";
+const wrap = "mx-auto max-w-6xl px-5 sm:px-8";
+const h2 = "font-display text-[clamp(1.6rem,6.5vw,2.75rem)] font-extrabold leading-[1.05] tracking-[-0.022em]";
 
 export default function Home() {
   return (
     <>
       <Header />
       <main>
-        <section className="hero-bg relative overflow-hidden">
-          <div className="grid-bg absolute inset-0" aria-hidden />
-          <div className="relative mx-auto grid max-w-6xl grid-cols-2 items-center gap-x-2 gap-y-5 px-4 py-8 sm:gap-x-6 sm:px-6 md:grid-cols-[1.05fr_0.95fr] md:gap-y-0 md:py-16">
-            <div className="col-start-1 row-start-1 min-w-0 md:self-end">
-              <h1 className="font-display text-[clamp(1.45rem,6.6vw,3rem)] font-bold leading-[1.1] tracking-tight lg:text-6xl">
+        {/* HERO: di HP judul, tombol, keterangan, dan globe muat dalam satu layar */}
+        <section className="relative flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden md:block md:min-h-0">
+          <div className={`${wrap} flex w-full flex-1 flex-col pt-6 md:grid md:grid-cols-[1.15fr_0.85fr] md:items-center md:gap-6 md:pb-16 md:pt-16`}>
+            <div className="min-w-0">
+              <h1 className="hero-title font-display text-[clamp(2.5rem,12vw,3.4rem)] font-extrabold leading-[0.95] tracking-[-0.03em] md:text-[clamp(3.5rem,6.5vw,5.75rem)]">
                 Your best IT solution
               </h1>
-              <p className="mt-3 text-[clamp(0.72rem,2.9vw,1.05rem)] leading-relaxed text-muted sm:mt-4 md:max-w-md md:text-lg">
-                {site.fullName} membantu kantor, toko, SOHO, dan usaha rumahan memiliki jaringan yang stabil, CCTV yang andal, dan sistem IT yang tertata.
+              <p className="mt-4 max-w-[34rem] text-[0.95rem] leading-relaxed text-muted sm:text-[1.075rem] md:mt-6">
+                {site.fullName} memasang, mengintegrasikan, dan merawat sistem IT untuk bisnis, instansi, dan desa.
+                <span className="hidden sm:inline"> Dari jaringan kantor sampai smart village, satu tim dari survei sampai perawatan.</span>
               </p>
-            </div>
-
-            <div className="col-span-2 row-start-2 min-w-0 md:col-span-1 md:col-start-1 md:mt-6 md:self-start">
-              <div className="flex gap-2 sm:gap-3">
-                <a href={waLink()} className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brand px-4 py-3 text-sm font-medium text-white shadow-[0_0_24px_rgb(var(--rgb-brand)/0.4)] hover:opacity-90 sm:flex-none sm:px-5 sm:text-base">
-                  <MessageCircle size={16} /> Konsultasi<span className="hidden sm:inline"> via WhatsApp</span>
+              <div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3 md:mt-8">
+                <a href={waLink()} className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-4 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:px-6 sm:py-3.5 sm:text-base">
+                  <FaWhatsapp size={18} /> <span className="sm:hidden">Konsultasi</span><span className="hidden sm:inline">Konsultasi via WhatsApp</span>
                 </a>
-                <ScrollLink href="#layanan" className="flex-1 rounded-full border border-line px-4 py-3 text-center text-sm font-medium hover:border-accent hover:text-accent sm:flex-none sm:px-5 sm:text-base">
+                <ScrollLink href="#layanan" className="inline-flex items-center justify-center rounded-full border-2 border-fg/80 px-4 py-[10px] text-sm font-semibold hover:bg-fg hover:text-bg sm:px-6 sm:py-[12px] sm:text-base">
                   Lihat layanan
                 </ScrollLink>
               </div>
-              <ul className="mt-4 flex flex-wrap gap-1.5 text-xs text-muted sm:mt-6 sm:gap-2 sm:text-sm">
-                {["Kantor", "SOHO", "Toko dan retail", "Usaha rumahan"].map((t) => (
-                  <li key={t} className="glass rounded-full px-2.5 py-1 sm:px-3">{t}</li>
-                ))}
-              </ul>
+              <p className="mt-4 flex items-start gap-2.5 text-xs leading-snug text-muted sm:text-sm md:mt-7 md:items-center">
+                <span className="led mt-1 shrink-0 md:mt-0" aria-hidden /> Konsultasi awal gratis, area {site.address} dan sekitarnya.
+              </p>
             </div>
 
-            <div className="col-start-2 row-start-1 -mr-3 min-w-0 sm:mr-0 md:row-span-2 md:self-center">
-              <Globe />
-              <p className="-mt-1 text-center text-[10px] text-muted sm:text-xs">Connecting your business to the world</p>
-            </div>
+            <figure className="grid flex-1 place-items-center py-2 md:block md:py-0">
+              <div className="w-[min(88vw,36svh)] [@media(min-height:800px)]:w-[min(90vw,42svh)] md:w-full md:[@media(min-height:800px)]:w-full">
+                <Globe />
+              </div>
+            </figure>
           </div>
         </section>
 
-        <section id="layanan" className={sec}>
-          <h2 className={h2}>Layanan</h2>
-          <p className="mt-2 max-w-lg text-muted">Dari instalasi sampai perawatan, semuanya dari satu tim.</p>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="glass glow flex gap-3 rounded-2xl p-4">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand"><Icon size={20} /></span>
-                <div>
-                  <h3 className="font-semibold leading-snug">{title}</h3>
-                  <p className="mt-1 text-sm text-muted">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+        {/* LAYANAN: tiga lini kerja sebagai tab, detail dan tahapan muncul di bawahnya */}
+        <section id="layanan" className={`${wrap} relative scroll-mt-16 py-12 sm:py-16 md:py-24`}>
+          <span id="desa" className="absolute top-0 scroll-mt-16" aria-hidden />
+          <div className="mb-10 grid gap-4 md:grid-cols-[1fr_1.2fr] md:items-end">
+            <h2 className={h2}>Tiga lini kerja</h2>
+            <p className="max-w-md text-muted md:justify-self-end md:text-right">Pilih lini yang sesuai, lalu klik tiap modul pada diagram untuk melihat penjelasannya.</p>
+          </div>
+          <LaneExplorer />
         </section>
 
-        <section id="solusi" className="scroll-mt-14 border-y border-line bg-brand/5">
-          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[0.8fr_1.2fr] md:py-20">
-            <div>
+        {/* SOLUSI: pilih masalah, lihat perbandingan sebelum dan sesudah */}
+        <section id="solusi" className="ink-block scroll-mt-16">
+          <div className={`${wrap} py-12 sm:py-16 md:py-24`}>
+            <div className="mb-10 grid gap-4 md:grid-cols-[1fr_1fr] md:items-end">
               <h2 className={h2}>Internet kantor tidak merata ke seluruh ruangan?</h2>
-              <p className="mt-2 text-muted">Ketuk masalah yang Anda alami untuk melihat solusinya.</p>
+              <p className="max-w-md opacity-70 md:justify-self-end md:text-right">Pilih masalah yang paling mirip dengan kondisi Anda, lalu lihat bedanya sebelum dan sesudah ditangani.</p>
             </div>
-            <div className="grid gap-2">
-              {problems.map((p) => (
-                <details key={p.q} className="glass group rounded-2xl px-4 py-3">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-medium">
-                    {p.q}
-                    <ChevronDown size={18} className="shrink-0 text-accent transition-transform group-open:rotate-180" />
-                  </summary>
-                  <p className="mt-2 text-sm text-muted">{p.a}</p>
-                </details>
-              ))}
-            </div>
+            <SolusiExplorer />
           </div>
         </section>
 
-        <section id="proses" className={sec}>
-          <h2 className={h2}>Cara kerja</h2>
-          <ol className="mt-8 grid gap-6 md:grid-cols-4">
-            {steps.map((s, i) => (
-              <li key={s.t} className="border-l-2 border-brand pl-4 md:border-l-0 md:border-t-2 md:pl-0 md:pt-4">
-                <span className="font-display text-sm font-semibold text-accent">{i + 1}</span>
-                <h3 className="mt-1 font-semibold">{s.t}</h3>
-                <p className="mt-1 text-sm text-muted">{s.d}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section id="kontak" className="scroll-mt-14 border-t border-line bg-brand/5">
-          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
+        <section id="kontak" className="scroll-mt-16 border-t-2 border-fg/85 bg-panel">
+          <div className={`${wrap} py-12 sm:py-16 md:py-24`}>
             <h2 className={h2}>Ceritakan kebutuhan jaringan Anda</h2>
-            <p className="mb-8 mt-2 max-w-md text-muted">Pilih layanan, isi nama, lalu kirim lewat WhatsApp. Konsultasi awal gratis.</p>
+            <p className="mb-10 mt-4 max-w-md text-muted">Pilih layanan, isi nama, lalu kirim lewat WhatsApp. Pesan langsung terbuka di WhatsApp Anda.</p>
             <Contact />
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-sm text-muted sm:px-6">
-          <p>© {new Date().getFullYear()} {site.fullName}</p>
-          <div className="flex gap-4 text-lg">
-            <a aria-label="WhatsApp" href={waLink()} className="hover:text-accent"><FaWhatsapp /></a>
-            <a aria-label="Instagram" href={`https://instagram.com/${site.instagram}`} className="hover:text-accent"><FaInstagram /></a>
-            <a aria-label="TikTok" href={`https://tiktok.com/@${site.tiktok}`} className="hover:text-accent"><FaTiktok /></a>
+      <footer className="ink-block">
+        <div className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-7 text-sm`}>
+          <p className="opacity-75">© {new Date().getFullYear()} {site.fullName}, {site.address}</p>
+          <div className="flex gap-5 text-lg">
+            <a aria-label="WhatsApp" href={waLink()} className="opacity-75 hover:text-signal hover:opacity-100"><FaWhatsapp /></a>
+            <a aria-label="Instagram" href={`https://instagram.com/${site.instagram}`} className="opacity-75 hover:text-signal hover:opacity-100"><FaInstagram /></a>
+            <a aria-label="TikTok" href={`https://tiktok.com/@${site.tiktok}`} className="opacity-75 hover:text-signal hover:opacity-100"><FaTiktok /></a>
           </div>
         </div>
       </footer>

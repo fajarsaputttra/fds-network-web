@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Sora, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const sora = Sora({ subsets: ["latin"], variable: "--font-sora", weight: ["500", "600", "700"] });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+// Plus Jakarta Sans: huruf modern yang dirancang untuk identitas kota Jakarta, satu keluarga untuk judul dan teks.
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 
 export const metadata: Metadata = {
   title: "FDS Network | Future Data Speed & IT Solutions",
-  description: "Managed service provider, instalasi jaringan lokal, CCTV, telepon, dan solusi IT untuk kantor dan bisnis.",
+  description: "IT solutions, system integrator, dan mitra smart village: jaringan, CCTV, telepon, website desa, dan pengadaan perangkat TIK untuk bisnis, instansi, dan desa.",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
@@ -16,7 +16,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme')||(match
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" suppressHydrationWarning className={`${sora.variable} ${inter.variable}`}>
+    <html lang="id" suppressHydrationWarning className={jakarta.variable}>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="font-sans antialiased">{children}</body>
     </html>
